@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Vocafolio Library</title>
+<link rel="stylesheet" href="./library.css">
+<script src="./config.js" defer></script>
+<script src="./library.js" defer></script>
+<body>
+<main>
+  <header><p class="brand">Vocafolio</p><h1>Audiobook library</h1></header>
+  <form id="unlock" class="panel" hidden>
+    <label for="username">Username</label>
+    <input id="username" autocomplete="username" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{2,31}" maxlength="32" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" maxlength="256" required>
+    <div id="setup-fields" hidden>
+      <label for="setup-code">One-time setup code</label>
+      <input id="setup-code" type="password" autocomplete="off" maxlength="256">
+    </div>
+    <button>Sign in</button>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="library" aria-label="Library" hidden>
+    <form id="upload" class="panel">
+      <label for="files">Choose audio files</label>
+      <input id="files" type="file" accept=".mp3,.wav,.m4a" multiple required>
+      <p class="hint">MP3, WAV, or M4A. Up to 95 MiB per file.</p>
+      <div class="actions"><button>Upload selected files</button><button id="lock" type="button">Sign out</button></div>
+    </form>
+    <h2>Tracks</h2>
+    <p id="empty">No tracks uploaded yet.</p>
+    <ul id="tracks"></ul>
+  </section>
+</main>
+</body>
+</html>
