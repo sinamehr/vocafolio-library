@@ -1,1 +1,0 @@
-window.VOCAFOLIO_API_ORIGIN = "";
